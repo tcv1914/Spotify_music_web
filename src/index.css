@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #F99B7D;
+  --color-bg-main: #1C273A;
+  --color-panel-purple: rgba(116, 80, 147, 0.2);
+  --color-panel-blue: rgba(72, 98, 222, 0.8);
+  --color-bg-darker: #131A26;
+  --color-text-dim: rgba(255, 255, 255, 0.6);
+}
+
+@layer base {
+  html, body, #root {
+    @apply h-full w-full m-0 p-0;
+  }
+  body {
+    /* Nền chính là dải gradient từ xanh đậm đến đen */
+    background: radial-gradient(circle at top left, #293855, #111824 80%);
+    @apply text-white antialiased font-sans overflow-hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Glass Panels */
+.glass-panel-purple {
+  background: var(--color-panel-purple);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+}
+.glass-panel-blue {
+  background: linear-gradient(135deg, #4F6CE8, #3648B1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  border-radius: 24px;
+}
+
+/* Vinyl Spin Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+/* Background arcs/waves behind vinyl */
+.vinyl-bg-waves {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.02), 0 0 0 80px rgba(255, 255, 255, 0.01);
+  pointer-events: none;
+}
